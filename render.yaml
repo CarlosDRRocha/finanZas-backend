@@ -1,0 +1,30 @@
+# Rascunho para a raiz do fork finanZas-backend (ainda não publicado).
+# Blueprint do Render: web service Docker no plano free.
+# Segredos NÃO vão aqui: são preenchidos no painel do Render (sync: false).
+services:
+  - type: web
+    name: finanzas-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /swagger-ui.html
+    envVars:
+      # JDBC, ex.: jdbc:postgresql://<host-neon>:5432/<banco>?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      # Projeto Firebase próprio do Daniel (não usar o padrão do upstream)
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: BOT_API_KEY
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://carlosdrrocha.github.io
+      - key: SPRINGDOC_ENABLED
+        value: "true"
+      # Caber nos 512 MB do plano free
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75.0
